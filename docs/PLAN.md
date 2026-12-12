@@ -6,6 +6,10 @@ Mockups: https://claude.ai/artifact/MzFtkoMdNhFKJSuPwUesLA
 
 ## Now
 
+- **Live checks ready to run (2026-12-12):** `.venv/bin/python tools/live/odin_checks.py` walks the
+  person through recorder replay (10 clicks, grid moved), the stop shortcut (press to cancel, goal
+  100 ms) and the GNOME dialog names; results go to `tools/live/results.md`. Needs the person at odin.
+
 - **Overnight 2026-12-12 (PR 13, on top of 12 and 11):** delete a script (trash icon + Delete key,
   asks first, moves to the Trash with its crops); toolbars are joined icon groups with tooltips
   (boards approved); play/hand icons optically centred; fidelity score now capped by design
@@ -164,10 +168,11 @@ Mockups: https://claude.ai/artifact/MzFtkoMdNhFKJSuPwUesLA
       Built 2026-12-08: `src/jander/native/pw_cursor.c` (built on first use, CI builds it),
       portal asks for cursor metadata, `jander record` watches the real pointer and grabs nothing
       (falls back to grabbing if the helper can't run). Live on odin 2026-12-08: 29 clicks recorded
-      without grabbing; replay check still to do
+      without grabbing; replay check still to do: `tools/live/odin_checks.py replay` (2026-12-12)
 - [ ] Stop shortcut: GlobalShortcuts portal / RegisterHotKey. Accept: stops a run within 100 ms.
       Built 2026-12-08 (default Ctrl+Alt+End, `jander service --stop-key`); Windows CI green (hotkey fires and cancels a running job in under 100 ms);
-      Linux portal path needs a live check (GNOME shows its shortcut dialog once)
+      Linux portal path needs a live check (GNOME shows its shortcut dialog once): `tools/live/odin_checks.py stop`
+      times key press (GNOME's timestamp) to job cancelled
 - [x] OCR default chosen (Tesseract vs RapidOCR) after a quick accuracy and speed check: Tesseract
       (2026-12-12; 99.7% vs 99.4% word recall, 201 vs 676 ms; see DECISIONS). Installed on odin
 - [ ] Missed-screen check: compare shared streams with the OS's monitors and name any screen

@@ -140,6 +140,7 @@ class Shortcuts:
         self.errors: dict[str, str] = {}
         self.error: str | None = None             # the whole mechanism failed
         self.pressed: dict[str, float] = {}
+        self.delay_ms: dict[str, float] = {}      # key press to jander, when the system says when it was pressed
         self.ready = threading.Event()
         self._thread: threading.Thread | None = None
         self._impl = None
@@ -148,8 +149,14 @@ class Shortcuts:
         parse_combo(combo)
         self.items[sid] = (combo, description, callback)
 
-    def _fire(self, sid: str) -> None:
-        self.pressed[sid] = time.monotonic()
+    def _fire(self, sid: str, timestamp_ms: int | None = None) -> None:
+        now = time.monotonic()
+        self.pressed[sid] = now
+        d = now * 1000 - timestamp_ms if timestamp_ms else -1   # GNOME stamps Activated in CLOCK_MONOTONIC ms
+        if 0 <= d < 10_000:
+            self.delay_ms[sid] = round(d, 1)
+        else:
+            self.delay_ms.pop(sid, None)              # no stamp, or another clock: claim nothing
         item = self.items.get(sid)
         if item is None:
             return
@@ -293,7 +300,8 @@ class _PortalShortcut:
                     self.o.errors[sid] = "not bound (turned off in GNOME's dialog?)"
 
             def on_activated(_c, _s, _p, _i, _n, params):
-                self.o._fire(params.unpack()[1])
+                v = params.unpack()                   # (session, shortcut id, timestamp ms, options)
+                self.o._fire(v[1], v[2] if len(v) > 2 and isinstance(v[2], int) else None)
 
             bus.signal_subscribe(BUS_NAME, self.IFACE, "Activated", OBJ_PATH, None,
                                  Gio.DBusSignalFlags.NONE, on_activated)
