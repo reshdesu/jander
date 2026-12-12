@@ -12,6 +12,11 @@
 <style>
 body{margin:0;letter-spacing:0.01em}
 button{cursor:pointer}
+/* high contrast: joined groups and lone icon buttons take border-strong (2026-12-12) */
+[data-theme="light-hc"] [style*="box-shadow:inset 0 0 0 1px rgba(128,128,128,.38)"]{box-shadow:inset 0 0 0 1px #10151B!important}
+[data-theme="light-hc"] [style*="background:rgba(128,128,128,.38)"]{background:#10151B!important}
+[data-theme="dark-hc"] [style*="box-shadow:inset 0 0 0 1px rgba(128,128,128,.38)"]{box-shadow:inset 0 0 0 1px #FAF9F5!important}
+[data-theme="dark-hc"] [style*="background:rgba(128,128,128,.38)"]{background:#FAF9F5!important}
 </style>
 </helmet>
 <div data-theme="{{a.name}}" style="width:1280px;min-height:900px;box-sizing:border-box;padding:40px 48px;background:{{a.bg}};color:{{a.text}};font-family:Inter,'Adwaita Sans','Segoe UI',system-ui,sans-serif;font-size:14px;display:flex;flex-direction:column;gap:32px">

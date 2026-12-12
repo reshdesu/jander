@@ -13,7 +13,7 @@ Mockups: https://claude.ai/artifact/MzFtkoMdNhFKJSuPwUesLA
   caught the protected window drawing no background in dark and a cut-off Windows tile line.
   Release: 0.1.0b2 decided (keeps the giskard v0.1.0b1 draft), changelog folded, local build and
   twine check pass; docs/RELEASE-CHECKLIST.md lists the steps that need the person's yes.
-  Waiting on the person: "Follow the system theme" board; stronger high-contrast group outline;
+  Waiting on the person: "Follow the system theme" board (approved, built); stronger high-contrast group outline (built 2026-12-12, PR "hc-group-outline");
   pixel score of drag hint and setup cards (board text renders ~4.5% wider than Qt, cause open).
 
 - **Protected apps switch (2026-12-12):** `jander protected off|on|status` with a caution, on by

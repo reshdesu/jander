@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>jander follows the system theme</title><script src="./support.js"></script></head>
-<body><x-dc><helmet><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;display=swap" rel="stylesheet"><style>body{margin:0;letter-spacing:0.01em}</style></helmet>
+<body><x-dc><helmet><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;display=swap" rel="stylesheet"><style>body{margin:0;letter-spacing:0.01em}/* high contrast: joined groups and lone icon buttons take border-strong (2026-12-12) */
+[data-theme="light-hc"] [style*="box-shadow:inset 0 0 0 1px rgba(128,128,128,.38)"]{box-shadow:inset 0 0 0 1px #10151B!important}
+[data-theme="light-hc"] [style*="background:rgba(128,128,128,.38)"]{background:#10151B!important}
+[data-theme="dark-hc"] [style*="box-shadow:inset 0 0 0 1px rgba(128,128,128,.38)"]{box-shadow:inset 0 0 0 1px #FAF9F5!important}
+[data-theme="dark-hc"] [style*="background:rgba(128,128,128,.38)"]{background:#FAF9F5!important}
+</style></helmet>
 <div style="width:1280px;min-height:820px;box-sizing:border-box;padding:40px 48px;background:#F7F5F0;color:#1E252D;font-family:Inter,'Adwaita Sans','Segoe UI',system-ui,sans-serif;font-size:14px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-size:24px">Follow the system theme</h1>
 <p style="margin:0;color:#4A535E;max-width:900px">jander uses your desktop's own light/dark choice and its high-contrast switch: GNOME Settings › Appearance and Accessibility, or Windows Settings › Colors and Contrast themes. When you change it, the window, edge panel, tab and tray owl follow within a second, without a restart. Nothing new in jander: no setting, menu or button.</p></div>
