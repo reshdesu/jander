@@ -222,7 +222,7 @@ def build_window(theme: str, stop_key: str, call, scripts: "callable", frames_cl
     class ButtonGroup(QFrame):
         """Joined icon buttons (the boards' role=group): one outline, a 1 px line between the
         visible segments, and the end segments take the outline's rounded corners."""
-        LINE = "rgba(128,128,128,0.38)"
+        LINE = c["border_strong"] if hc else "rgba(128,128,128,0.38)"   # high contrast: border-strong (board CSS)
 
         def __init__(self, name: str = "_group"):
             super().__init__()
@@ -259,7 +259,7 @@ def build_window(theme: str, stop_key: str, call, scripts: "callable", frames_cl
             super().paintEvent(e)
             from PySide6.QtGui import QColor, QPainter
             from PySide6.QtCore import QRectF
-            p = QPainter(self); p.setRenderHint(QPainter.Antialiasing); p.setPen(QColor(128, 128, 128, 97))
+            p = QPainter(self); p.setRenderHint(QPainter.Antialiasing); p.setPen(QColor(c["border_strong"]) if hc else QColor(128, 128, 128, 97))
             p.drawRoundedRect(QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5), 8, 8)
             p.setRenderHint(QPainter.Antialiasing, False)
             vis = [b for b in self.segs if not b.isHidden()]

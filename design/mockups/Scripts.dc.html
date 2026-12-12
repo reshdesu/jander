@@ -14,6 +14,11 @@ body{letter-spacing:0.01em;font-optical-sizing:auto;font-variant-ligatures:no-co
 body{margin:0}
 a{color:#2E7638}a:hover{color:#25632E}
 button{font:inherit;cursor:pointer}
+/* high contrast: joined groups and lone icon buttons take border-strong (2026-12-12) */
+[data-theme="light-hc"] [style*="box-shadow:inset 0 0 0 1px rgba(128,128,128,.38)"]{box-shadow:inset 0 0 0 1px #10151B!important}
+[data-theme="light-hc"] [style*="background:rgba(128,128,128,.38)"]{background:#10151B!important}
+[data-theme="dark-hc"] [style*="box-shadow:inset 0 0 0 1px rgba(128,128,128,.38)"]{box-shadow:inset 0 0 0 1px #FAF9F5!important}
+[data-theme="dark-hc"] [style*="background:rgba(128,128,128,.38)"]{background:#FAF9F5!important}
 </style>
 </helmet>
 <div data-theme="{{t.name}}" data-ui="scripts-window" style="width: 100%; min-height: 800px; box-sizing: border-box; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, 'Adwaita Sans', 'Segoe UI', system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">

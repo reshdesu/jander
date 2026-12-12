@@ -16,6 +16,11 @@ a{color:#2E7638}a:hover{color:#25632E}
 button{font:inherit;cursor:pointer}
 .gk .mono{font-family:'JetBrains Mono',monospace}.gk .num{font-variant-numeric:tabular-nums}
 @keyframes pm-pulse{0%,100%{opacity:1}50%{opacity:.35}}.ring{animation:pm-pulse 1.2s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.ring{animation:none}}
+/* high contrast: joined groups and lone icon buttons take border-strong (2026-12-12) */
+[data-theme="light-hc"] [style*="box-shadow:inset 0 0 0 1px rgba(128,128,128,.38)"]{box-shadow:inset 0 0 0 1px #10151B!important}
+[data-theme="light-hc"] [style*="background:rgba(128,128,128,.38)"]{background:#10151B!important}
+[data-theme="dark-hc"] [style*="box-shadow:inset 0 0 0 1px rgba(128,128,128,.38)"]{box-shadow:inset 0 0 0 1px #FAF9F5!important}
+[data-theme="dark-hc"] [style*="background:rgba(128,128,128,.38)"]{background:#FAF9F5!important}
 </style>
 </helmet>
 <div data-theme="{{t.name}}" style="position: relative; width: 100%; min-height: 800px; box-sizing: border-box; background: #3B4556; font-family: Inter, 'Adwaita Sans', 'Segoe UI', system-ui, sans-serif; font-size: 14px; color: {{t.ink}}; overflow: hidden">
