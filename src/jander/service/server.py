@@ -293,7 +293,8 @@ class Service:
         """The person pressed the stop shortcut: cancel every job and hold agent input."""
         n = self.stop_all()
         self.agents_held = time.time()
-        self.stops.append({"at": self.agents_held, "cancelled": n})
+        delay = None if self.shortcut is None else self.shortcut.delay_ms.get("stop")
+        self.stops.append({"at": self.agents_held, "cancelled": n, "key_to_jander_ms": delay})
         return n
 
     def set_recording(self, on: bool, pid: int | None = None, name: str | None = None) -> dict | None:
@@ -346,6 +347,7 @@ class Service:
                                             and j.state.value in ("running", "paused")), None)},
                 "shortcuts": None if self.shortcut is None else self.shortcut.info(),
                 "stops": len(self.stops),
+                "last_stop": self.stops[-1] if self.stops else None,
                 "recording": self._recording_alive(),
                 "asking_permission": self.asking_permission,
                 "missed_screens": self.missed_screens,

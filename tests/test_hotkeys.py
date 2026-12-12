@@ -112,3 +112,16 @@ def test_windows_custom_hotkey_starts_a_job(tmp_path):
     finally:
         sc.stop()
         svc.queue.shutdown()
+
+
+def test_press_delay_from_the_system_timestamp():
+    import time
+    from jander.service.hotkeys import Shortcuts
+    hit = []
+    sc = Shortcuts(); sc.add("stop", "ctrl+alt+end", "Stop", lambda: hit.append(1))
+    sc._fire("stop", int(time.monotonic() * 1000) - 40)
+    assert hit == [1] and 35 <= sc.delay_ms["stop"] < 1000
+    sc._fire("stop", 5)                            # another clock: no delay claimed
+    assert "stop" not in sc.delay_ms
+    sc._fire("stop", int(time.monotonic() * 1000)); sc._fire("stop")
+    assert "stop" not in sc.delay_ms

@@ -265,6 +265,8 @@ def test_stop_cancels_a_running_agent_job(service):
         time.sleep(0.1)
         service.stop_pressed()
         assert c.call("wait", id=slow["id"], timeout=5)["state"] == "cancelled"
+        last = c.call("status")["last_stop"]                # the live check reads this
+        assert last["cancelled"] >= 1 and "key_to_jander_ms" in last
         assert c.call("wait", id=queued["id"], timeout=5)["state"] in ("cancelled", "failed")
         assert c.call("job", id=job["id"])["state"] == "done"
 
