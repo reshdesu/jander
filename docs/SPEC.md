@@ -683,11 +683,16 @@ still lacks, before any pixels are compared.
 **Built (2026-12-11): `tools/fidelity/score.py`.** For each window frame on a board (GNOME and
 Windows) and each theme, Chromium draws the board (bundled fonts) and the app is built offscreen in
 the same state and frame at the board's size. Regions are matched by name and nearest position.
-Score = structure 40 % (board regions present; app regions the frame doesn't show count against) +
-layout 35 % (position and size: full marks within 4 px, none at 24 px) + style 25 % (the region's
-own background, a 3 px ring inside its edge, OKLab: full within dE 2, none at dE 12; live pictures
-skipped). Windows frames leave out the title bar (Windows draws it). A page's score is its lowest
-frame. `tests/test_fidelity_score.py` fails below 90 (skipped without node + Playwright). Scored:
+Match = structure 40 % (board regions present; app regions the frame doesn't show count against) +
+layout 35 % (position and size per axis, against a tolerance that scales with the region: full marks
+within 10 % of its size, 1-4 px, none at 50 %, 6-24 px) + style 25 % (the worst of the region's
+background, border and, on one-line regions, text colour, OKLab; live pictures skipped). Since
+2026-12-18 broken parts are defects, not just a lower average: every board region missing from the
+app and every region with zero layout or zero style marks costs 5 points, like a quality defect, so
+page score = min(match, 100 - 5 x defects). Windows frames leave out the title bar (Windows draws
+it). A page's score is its lowest frame. `tests/test_fidelity_score.py` fails below 90 on the
+unrounded score (89.6 fails; skipped without node + Playwright). `tests/test_fidelity_math.py` checks
+the maths on synthetic pictures (docs/FIDELITY.md). Scored:
 every window page (GNOME and Windows frames), the Windows Sandbox states, the edge panel and the
 Protected apps window (on, off and the confirm question; 98 to 100 on 2026-12-12), in all four themes.
 
@@ -696,7 +701,7 @@ no regions to measure: the edge tab in every state, the drag strip and hint, the
 cards, the New desktop dialog and the panel's Desktops row. Each copy on its board is screenshotted
 (snapped to whole pixels, reduced motion) together with what's behind it; the app's part is drawn
 offscreen on a 1920 x 1080 screen and laid over that backdrop where it's see-through. Score = size
-35 % (the content's bounding box: full within 4 px, none at 24 px) + pixels 65 % (every
+35 % (the content's bounding box, per axis with the same size-scaled tolerance) + pixels 65 % (every
 non-background pixel, 1 px blur, OKLab, each pixel against the closest of its 3 x 3 neighbours in the
 other picture: full within dE 3, none at dE 15). Each row of content, and each word or icon in it, is
 lined up on its own within 3 px. `tests/test_fidelity_pixels.py` fails below 90 in any of the four

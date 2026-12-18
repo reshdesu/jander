@@ -3,12 +3,14 @@ hint, and the private-desktop setup cards (DesktopsSetup, Windows dialog on Desk
 menu is drawn by the system, not by jander, so it gets a content check instead (same rows, same words).
 
 Pixel score, per copy on a board and per theme:
-  size    35 %: the drawn content's bounding box in both pictures (full marks within 4 px, none at 24 px)
+  size    35 %: the drawn content's bounding box in both pictures, per axis against score.tolerance() (full marks
+                within 10 % of the size, 1-4 px; none at 50 %, 6-24 px)
   pixels  65 %: every pixel that isn't plain background in either picture, compared in OKLab after a
                 1 px blur (anti-aliasing differs between Chromium and Qt), with the best alignment within
                 3 px: full marks within dE 3, none at dE 15
 Parts the app draws see-through (tab corners, strips, hint) are laid over what the board shows behind
 that element, so only jander's own pixels count.
+The gate (90; 100 for the tray's content check) reads the unrounded score.
 usage: .venv/bin/python tools/fidelity/pixels.py [--themes light,dark] [--out /tmp/fidpx]
 """
 from __future__ import annotations
@@ -135,7 +137,7 @@ def compare(board, app, edge_bg=None):
     bg_a = background(app) if edge_bg is None else edge_bg
     mb_full, ma_full = ink(board, bg_b), ink(app, bg_a)
     bb, ab = box(mb_full), box(ma_full)
-    size = S.lin(max(abs(bb[2] - ab[2]), abs(bb[3] - ab[3])), 4, 24)
+    size = min(S.lin(abs(bb[2] - ab[2]), *S.tolerance(bb[2])), S.lin(abs(bb[3] - ab[3]), *S.tolerance(bb[3])))
     blur = lambda im: cv2.GaussianBlur(im, (0, 0), 1.0)
     lb_full, la_full = lab(blur(board)), lab(blur(app))
     # the content boxes, side by side on one width (centred on each other)
@@ -182,7 +184,7 @@ def compare(board, app, edge_bg=None):
             total += s * n; weight += n; bad += b
     pix = total / weight if weight else 1.0      # different rows were already lined up as one block above
     score = 0.35 * size + 0.65 * pix
-    return {"score": round(100 * score), "size": round(100 * size), "pixels": round(100 * pix), "bad_px": bad,
+    return {"score": 100 * score, "size": round(100 * size), "pixels": round(100 * pix), "bad_px": bad,
             "rows": [len(bands(mb)), len(bands(ma))]}
 
 
@@ -334,7 +336,7 @@ def run(themes, out: Path):
         board = [t.replace("\n", "").replace(" ", "") for t in board]
         app_rows = tray_rows(ui, running)
         same = sum(1 for x, y in zip(board, app_rows) if x == y)
-        s = round(100 * same / max(len(board), len(app_rows)))
+        s = 100 * same / max(len(board), len(app_rows))      # unrounded: 99.6 is not 100
         os_ = "gnome" if e["index"] < 2 else "windows"
         rows.append({"page": f"Tray menu: {'running' if running else 'ready'}", "os": os_, "theme": "system",
                      "score": s, "size": None, "pixels": None, "bad_px": None, "board_rows": board, "app_rows": app_rows})
@@ -346,7 +348,7 @@ def table(rows) -> str:
     lines = ["| Part | Frame | Theme | Score | Size | Pixels |", "|---|---|---|---|---|---|"]
     for r in rows:
         f = lambda v: "content" if v is None else v
-        lines.append(f"| {r['page']} | {r['os']} | {r['theme']} | {r['score']} | {f(r['size'])} | {f(r['pixels'])} |")
+        lines.append(f"| {r['page']} | {r['os']} | {r['theme']} | {S.shown(r['score'])} | {f(r['size'])} | {f(r['pixels'])} |")
     return "\n".join(lines)
 
 
